@@ -147,8 +147,8 @@ plt.show()
 # import the function
 from scipy.stats import pearsonr
 
-# inspect the source code
-??pearsonr
+# inspect the source code in an interactive notebook with:
+# ??pearsonr
 
 
 
@@ -394,5 +394,4 @@ for iteri in range(3):
 
 plt.savefig('Figure_04_03.png',dpi=300)
 plt.show()
-
 

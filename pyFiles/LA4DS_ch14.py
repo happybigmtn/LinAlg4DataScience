@@ -268,8 +268,8 @@ ApinvNp = np.linalg.pinv(A)
 
 print(np.round( ApinvNp - Apinv ,5))
 
-# check the source code for pinv
-??np.linalg.pinv()
+# check the source code in an interactive notebook with:
+# ??np.linalg.pinv
 
 
 
@@ -336,5 +336,4 @@ RHS = l * v @ vPinv
 # these results are matrices
 print(LHS), print(' ')
 print(RHS)
-
 

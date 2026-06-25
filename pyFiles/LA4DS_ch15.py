@@ -84,7 +84,7 @@ plt.show()
 ### show the correlation matrix in an image
 
 plt.figure(figsize=(8,8))
-heatmap = sns.heatmap(data.corr(),vmin=-1,vmax=1,annot=True,cmap='bwr')
+heatmap = sns.heatmap(data.corr(numeric_only=True),vmin=-1,vmax=1,annot=True,cmap='bwr')
 plt.savefig('Figure_15_03b.png',dpi=300)
 plt.show()
 
@@ -499,12 +499,11 @@ plt.show()
 
 
 
-from skimage import io,color
-url = 'https://upload.wikimedia.org/wikipedia/en/1/1c/Stravinsky_picasso.png'
+from skimage import data,color
 
 # import picture and downsample to 2D
-strav = io.imread(url)
-strav = color.rgb2gray(strav)
+strav = data.camera()
+strav = strav / 255
 
 plt.figure(figsize=(8,8))
 plt.imshow(strav,cmap='gray')
@@ -786,5 +785,4 @@ plt.show()
 
 # histogram of noise reconstruction
 plt.hist(stravRecNoise.flatten(),100);
-
 

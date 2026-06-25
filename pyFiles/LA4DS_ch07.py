@@ -9,7 +9,7 @@ rc('animation', html='jshtml')
 
 
 # to read an image from a url (io) and convert it to grayscale (color)
-from skimage import io,color
+from skimage import data as skimage_data,io,color
 # convolution
 from scipy.signal import convolve2d
 
@@ -225,8 +225,8 @@ plt.show()
 
 
 
-# read a pic from the web
-bathtub = io.imread('https://upload.wikimedia.org/wikipedia/commons/6/61/De_nieuwe_vleugel_van_het_Stedelijk_Museum_Amsterdam.jpg')
+# read a bundled sample image
+bathtub = skimage_data.astronaut()
 
 # check the size
 print(bathtub.shape)
@@ -321,9 +321,9 @@ plt.tight_layout()
 plt.savefig('Figure_07_07.png',dpi=300)
 plt.show()
 
-??np.corrcoef
-
-??np.cov
+# inspect the source code in an interactive notebook with:
+# ??np.corrcoef
+# ??np.cov
 
 
 
@@ -484,5 +484,3 @@ ax[1,1].axis('off')
 
 plt.savefig('Figure_07_11.png',dpi=300)
 plt.show()
-
-

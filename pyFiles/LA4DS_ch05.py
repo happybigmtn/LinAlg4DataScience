@@ -248,7 +248,10 @@ A*B
 np.multiply(A,B)
 
 # this one is NOT Hadamard multiplication
-A@B
+try:
+  A@B
+except ValueError as err:
+  print(f'Matrix multiplication with incompatible shapes raises: {err}')
 
 
 
@@ -260,7 +263,10 @@ C = np.random.randn(6,4)
 # try some multiplications, and print out the shape of the product matrix
 print( (A@B).shape )
 print( np.dot(A,B).shape ) # same as above
-print( (B@C).shape )
+try:
+  print( (B@C).shape )
+except ValueError as err:
+  print(f'Matrix multiplication with incompatible shapes raises: {err}')
 print( (A@C).shape )
 
 # Note/reminder:
@@ -604,7 +610,5 @@ standard = D1@D2
 
 # compare them
 hadamard - standard
-
-
 
 

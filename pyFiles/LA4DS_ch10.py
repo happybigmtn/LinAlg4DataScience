@@ -6,6 +6,7 @@ import sympy as sym
 
 # scipy for LU
 import scipy.linalg
+import scipy.linalg as spla
 
 
 # used to create non-regular subplots
@@ -218,7 +219,6 @@ AtA_direct = A.T @ A
 
 # compare to direct computation
 np.round( AtA_lu - AtA_direct ,10)
-
 
 
 

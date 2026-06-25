@@ -64,10 +64,13 @@ A*Ainv # Hadamard multiplication!
 A = np.array([ [1,4],[2,8] ])
 
 # its inverse
-Ainv = np.linalg.inv(A)
+try:
+  Ainv = np.linalg.inv(A)
 
-# does it produce the identity matrix?
-A@Ainv
+  # does it produce the identity matrix?
+  A@Ainv
+except np.linalg.LinAlgError as err:
+  print(f'Inverting a singular matrix raises: {err}')
 
 
 
@@ -356,7 +359,10 @@ T = np.random.randn(M,N)
 
 # compute the three specified options
 op1 = np.linalg.inv(T.T@T)
-op2 = np.linalg.inv(T) @ np.linalg.inv(T.T)
+try:
+  op2 = np.linalg.inv(T) @ np.linalg.inv(T.T)
+except np.linalg.LinAlgError as err:
+  print(f'Inverting a non-square matrix raises: {err}')
 
 # The answer is No, it doesn't work, because a tall matrix has no inverse.
 
@@ -524,5 +530,3 @@ HHi = H@Hi
 plt.imshow(HHi,vmin=0,vmax=.1)
 plt.title('Should be identity')
 plt.colorbar();
-
-

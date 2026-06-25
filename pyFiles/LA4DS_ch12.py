@@ -32,7 +32,7 @@ plt.savefig('Figure_12_1b.png',dpi=300)
 plt.show()
 
 # Examine the correlation matrix
-data.corr()
+data.corr(numeric_only=True)
 
 ### show the correlation matrix in an image
 
@@ -61,7 +61,7 @@ data.replace(['Spring','Summer', 'Autumn','Winter'],[1,1,0,0], inplace=True)
 data
 
 # Create a design matrix
-desmat = data[['Rainfall(mm)','Seasons']].to_numpy()
+desmat = data[['Rainfall(mm)','Seasons']].to_numpy(dtype=float)
 
 # add an intercept
 desmat = np.append(desmat,np.ones((desmat.shape[0],1)),axis=1)
@@ -120,8 +120,8 @@ plt.show()
 import statsmodels.api as sm
 
 # extract data (staying with pandas dataframes)
-desmat_df  = data[['Rainfall(mm)','Seasons']]
-obsdata_df = data['Rented Bike Count']
+desmat_df  = data[['Rainfall(mm)','Seasons']].astype(float)
+obsdata_df = data['Rented Bike Count'].astype(float)
 
 # create and fit the model
 desmat_df = sm.add_constant(desmat_df) # must explicitly add an intercept (constant)
@@ -236,8 +236,8 @@ y = data[['Rented Bike Count']].to_numpy()
 
 # repeat excluding zeros in rainfall
 
-desmat_norain = desmat[desmat[:,0]>0,:]
-y_norain = y[desmat[:,0]>0,:]
+desmat_norain = desmat[desmat[:,0]>0,:].astype(float)
+y_norain = y[desmat[:,0]>0,:].astype(float)
 
 # plot the data
 plt.figure(figsize=(10,6))
@@ -634,5 +634,3 @@ plt.show()
 # The conclusion of this investigation is that R^2 is not a useful model fit metric in this example.
 # Of course, that doesn't mean it never a useful model; instead, it means that you need to think
 # carefully about the metrics you use to evaluate model fit to data.
-
-

@@ -80,8 +80,11 @@ vectors = [ v1,v2,v3 ]
 
 linCombo = np.zeros(len(v1))
 
-for i in range(len(scalars)):
-  linCombo += scalars[i]*vectors[i]
+try:
+  for i in range(len(scalars)):
+    linCombo += scalars[i]*vectors[i]
+except IndexError as err:
+  print(f'Indexing the mismatched scalars/vectors raises: {err}')
 
 
 
@@ -147,5 +150,4 @@ fig = go.Figure( data=[go.Scatter3d(x=points[:,0], y=points[:,1], z=points[:,2],
 fig.update_layout(margin=dict(l=0,r=0,b=0,t=0))
 plt.savefig('Figure_03_07b.png',dpi=300)
 fig.show()
-
 
